@@ -1,0 +1,257 @@
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error-container": "#fb5151",
+            "primary": "#a53500",
+            "on-secondary": "#ffefed",
+            "on-secondary-container": "#852421",
+            "secondary-dim": "#902d28",
+            "primary-dim": "#912e00",
+            "inverse-primary": "#ff5701",
+            "surface-variant": "#dadddf",
+            "inverse-on-surface": "#9b9d9e",
+            "tertiary-container": "#f19dfe",
+            "primary-container": "#ff7946",
+            "secondary-container": "#ffc3bd",
+            "on-tertiary-container": "#5e136f",
+            "on-tertiary-fixed-variant": "#691f79",
+            "tertiary-fixed-dim": "#e28fef",
+            "primary-fixed-dim": "#ff5e16",
+            "surface-dim": "#d1d5d7",
+            "on-secondary-fixed-variant": "#912e29",
+            "secondary-fixed-dim": "#ffb0a8",
+            "on-primary": "#ffefeb",
+            "error-dim": "#9f0519",
+            "surface-container-highest": "#dadddf",
+            "primary-fixed": "#ff7946",
+            "on-surface-variant": "#595c5d",
+            "on-tertiary-fixed": "#41004f",
+            "on-primary-container": "#441100",
+            "secondary": "#a03832",
+            "on-error": "#ffefee",
+            "outline-variant": "#abadae",
+            "on-error-container": "#570008",
+            "on-tertiary": "#ffeefc",
+            "on-primary-fixed": "#000000",
+            "inverse-surface": "#0c0f10",
+            "surface-tint": "#a53500",
+            "on-secondary-fixed": "#6a1010",
+            "surface-bright": "#f5f6f7",
+            "on-surface": "#2c2f30",
+            "tertiary": "#863c95",
+            "surface-container-low": "#eff1f2",
+            "on-background": "#2c2f30",
+            "error": "#b31b25",
+            "tertiary-fixed": "#f19dfe",
+            "on-primary-fixed-variant": "#541700",
+            "tertiary-dim": "#793088",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f5f6f7",
+            "surface-container": "#e6e8ea",
+            "surface": "#f5f6f7",
+            "surface-container-high": "#e0e3e4",
+            "outline": "#757778",
+            "secondary-fixed": "#ffc3bd"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f6f7;
+      color: #2c2f30;
+      min-height: max(884px, 100dvh);
+    }
+
+    .font-headline {
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-surface selection:bg-primary-container selection:text-on-primary-container" data-mode="connect">
+
+  <nav
+    class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#f5f6f7]/70 backdrop-blur-xl rounded-t-[1.5rem] shadow-[0_-8px_30px_rgba(0,0,0,0.04)]">
+    <a class="flex flex-col items-center justify-center text-zinc-500 hover:opacity-80 transition-opacity p-3" href="index.html">
+      <span class="material-symbols-outlined mb-1" data-icon="home_app_fill">home_filled</span>
+      <span class="font-['Inter'] text-[11px] font-medium tracking-wide">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-zinc-500 hover:opacity-80 transition-opacity p-3" href="booking.html">
+      <span class="material-symbols-outlined mb-1" data-icon="calendar_month">calendar_month</span>
+      <span class="font-['Inter'] text-[11px] font-medium tracking-wide">Bookings</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-zinc-500 hover:opacity-80 transition-opacity p-3" href="service.html">
+      <span class="material-symbols-outlined mb-1" data-icon="category">category</span>
+      <span class="font-['Inter'] text-[11px] font-medium tracking-wide">Services</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#a53500] to-[#ff7946] text-white rounded-full p-3 active:scale-90 transition-transform duration-150"
+      href="account.html">
+      <span class="material-symbols-outlined mb-1" data-icon="person"
+        style="font-variation-settings: 'FILL' 1;">person</span>
+      <span class="font-['Inter'] text-[11px] font-medium tracking-wide">Account</span>
+    </a>
+  </nav>
+
+  <main class="max-w-screen-xl mx-auto px-6 pt-12 pb-32">
+    <section class="mb-10 flex items-center justify-between">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-on-surface mb-2">
+          Service <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">Cart</span>
+        </h1>
+        <p class="text-on-surface-variant text-base">Review your selected services before booking.</p>
+      </div>
+      <button class="hidden md:flex items-center gap-2 text-primary font-semibold hover:opacity-80 transition-opacity">
+        <span class="material-symbols-outlined text-lg">add_circle</span> Add more services
+      </button>
+    </section>
+
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+      
+      <div class="lg:col-span-7 xl:col-span-8 mb-8 lg:mb-0 space-y-5">
+        
+        <div class="bg-surface-container-lowest rounded-[1.5rem] p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-[0_12px_40px_-12px_rgba(44,47,48,0.04)] border border-surface-container-high relative">
+          <div class="w-20 h-20 rounded-2xl bg-primary-container/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-primary text-4xl" data-icon="ac_unit">ac_unit</span>
+          </div>
+          
+          <div class="flex-grow w-full">
+            <div class="flex justify-between items-start mb-1">
+              <h3 class="text-lg font-bold font-headline text-on-surface">Air Conditioner Deep Clean</h3>
+              <button class="text-outline-variant hover:text-error transition-colors sm:absolute sm:top-5 sm:right-5">
+                <span class="material-symbols-outlined text-xl">delete</span>
+              </button>
+            </div>
+            <p class="text-on-surface-variant text-sm mb-3">Split AC • Complete chemical wash</p>
+            
+            <div class="flex items-center justify-between mt-2">
+              <p class="text-lg font-bold text-primary">₹499</p>
+              
+              <div class="flex items-center gap-4 bg-surface-container-low rounded-full px-4 py-1.5 border border-surface-container-high">
+                <button class="text-on-surface hover:text-primary transition-colors disabled:opacity-50">
+                  <span class="material-symbols-outlined text-sm">remove</span>
+                </button>
+                <span class="font-bold text-sm text-on-surface w-4 text-center">1</span>
+                <button class="text-on-surface hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-sm">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-[1.5rem] p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-[0_12px_40px_-12px_rgba(44,47,48,0.04)] border border-surface-container-high relative">
+          <div class="w-20 h-20 rounded-2xl bg-surface-container-low flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-on-surface-variant text-4xl" data-icon="water_drop">water_drop</span>
+          </div>
+          
+          <div class="flex-grow w-full">
+            <div class="flex justify-between items-start mb-1">
+              <h3 class="text-lg font-bold font-headline text-on-surface">RO Water Purifier Service</h3>
+              <button class="text-outline-variant hover:text-error transition-colors sm:absolute sm:top-5 sm:right-5">
+                <span class="material-symbols-outlined text-xl">delete</span>
+              </button>
+            </div>
+            <p class="text-on-surface-variant text-sm mb-3">Filter replacement • TDS adjustment</p>
+            
+            <div class="flex items-center justify-between mt-2">
+              <p class="text-lg font-bold text-primary">₹299</p>
+              
+              <div class="flex items-center gap-4 bg-surface-container-low rounded-full px-4 py-1.5 border border-surface-container-high">
+                <button class="text-on-surface hover:text-primary transition-colors disabled:opacity-50">
+                  <span class="material-symbols-outlined text-sm">remove</span>
+                </button>
+                <span class="font-bold text-sm text-on-surface w-4 text-center">1</span>
+                <button class="text-on-surface hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-sm">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="w-full md:hidden py-4 border-2 border-dashed border-outline-variant/40 text-on-surface-variant rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-lg">add_circle</span> Add another service
+        </button>
+      </div>
+
+      <div class="lg:col-span-5 xl:col-span-4">
+        <div class="bg-surface-container-lowest rounded-[1.5rem] p-6 shadow-[0_12px_40px_-12px_rgba(44,47,48,0.08)] border border-surface-container-high sticky top-8">
+          <h3 class="text-xl font-bold font-headline text-on-surface mb-6">Payment Summary</h3>
+          
+          <div class="flex items-center gap-2 mb-6">
+            <div class="relative flex-grow">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-sm">local_offer</span>
+              <input type="text" placeholder="Promo code" class="w-full pl-9 pr-4 py-3 bg-surface border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/50 text-on-surface placeholder:text-outline-variant">
+            </div>
+            <button class="px-5 py-3 bg-surface-container-high text-on-surface rounded-xl text-sm font-bold hover:bg-surface-variant transition-colors">Apply</button>
+          </div>
+
+          <div class="space-y-4 mb-6">
+            <div class="flex justify-between text-on-surface-variant text-sm">
+              <span>Item Total</span>
+              <span class="font-medium text-on-surface">₹798</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant text-sm">
+              <span class="flex items-center gap-1">Visiting Charge <span class="material-symbols-outlined text-[12px] cursor-help" title="Waived off on orders above ₹499">info</span></span>
+              <span class="font-medium text-[#16a34a]">Free</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant text-sm">
+              <span>Taxes & Fee</span>
+              <span class="font-medium text-on-surface">₹45</span>
+            </div>
+          </div>
+
+          <div class="border-t border-surface-container-high pt-5 mb-8">
+            <div class="flex justify-between items-center">
+              <div>
+                <span class="block text-xl font-bold font-headline text-on-surface">₹843</span>
+                <span class="text-xs text-on-surface-variant">To pay</span>
+              </div>
+              <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">Save ₹150</span>
+            </div>
+          </div>
+
+          <a href="address.html"><button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold text-sm tracking-wide active:scale-95 transition-transform flex items-center justify-center gap-2 shadow-primary/20 shadow-lg">
+            Select Address & Time <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </button></a>
+          
+          <div class="flex items-center justify-center gap-4 mt-6 text-on-surface-variant/70 text-xs">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">verified</span> Secure</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">support_agent</span> 24/7 Support</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</body>
+
+</html>

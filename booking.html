@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Live Tracking - Repair Series</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error-container": "#fb5151",
+            "primary": "#a53500",
+            "on-secondary": "#ffefed",
+            "on-secondary-container": "#852421",
+            "secondary-dim": "#902d28",
+            "primary-dim": "#912e00",
+            "inverse-primary": "#ff5701",
+            "surface-variant": "#dadddf",
+            "inverse-on-surface": "#9b9d9e",
+            "tertiary-container": "#f19dfe",
+            "primary-container": "#ff7946",
+            "secondary-container": "#ffc3bd",
+            "on-tertiary-container": "#5e136f",
+            "on-tertiary-fixed-variant": "#691f79",
+            "tertiary-fixed-dim": "#e28fef",
+            "primary-fixed-dim": "#ff5e16",
+            "surface-dim": "#d1d5d7",
+            "on-secondary-fixed-variant": "#912e29",
+            "secondary-fixed-dim": "#ffb0a8",
+            "on-primary": "#ffefeb",
+            "error-dim": "#9f0519",
+            "surface-container-highest": "#dadddf",
+            "primary-fixed": "#ff7946",
+            "on-surface-variant": "#595c5d",
+            "on-tertiary-fixed": "#41004f",
+            "on-primary-container": "#441100",
+            "secondary": "#a03832",
+            "on-error": "#ffefee",
+            "outline-variant": "#abadae",
+            "on-error-container": "#570008",
+            "on-tertiary": "#ffeefc",
+            "on-primary-fixed": "#000000",
+            "inverse-surface": "#0c0f10",
+            "surface-tint": "#a53500",
+            "on-secondary-fixed": "#6a1010",
+            "surface-bright": "#f5f6f7",
+            "on-surface": "#2c2f30",
+            "tertiary": "#863c95",
+            "surface-container-low": "#eff1f2",
+            "on-background": "#2c2f30",
+            "error": "#b31b25",
+            "tertiary-fixed": "#f19dfe",
+            "on-primary-fixed-variant": "#541700",
+            "tertiary-dim": "#793088",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f5f6f7",
+            "surface-container": "#e6e8ea",
+            "surface": "#f5f6f7",
+            "surface-container-high": "#e0e3e4",
+            "outline": "#757778",
+            "secondary-fixed": "#ffc3bd"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .map-gradient-overlay {
+      background: linear-gradient(to bottom, rgba(245, 246, 247, 0.9) 0%, rgba(245, 246, 247, 0) 20%, rgba(245, 246, 247, 0) 80%, rgba(245, 246, 247, 1) 100%);
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+  <!-- Top App Bar -->
+  <header
+    class="sticky top-0 w-full z-50 bg-[#f5f6f7]/70 dark:bg-zinc-900/70 backdrop-blur-xl shadow-[0_12px_40px_-12px_rgba(44,47,48,0.04)]">
+    <div class="flex items-center justify-between px-6 h-20 w-full max-w-screen-xl mx-auto">
+      <div class="flex items-center gap-4">
+        <button
+          class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-[#eff1f2] active:scale-95 duration-200">
+          <span class="material-symbols-outlined text-on-surface">arrow_back</span>
+        </button>
+        <h1 class="text-xl font-black text-zinc-900 dark:text-zinc-50 tracking-tighter font-headline">Repair Series</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#FF5700]">location_on</span>
+        <span class="text-sm font-bold tracking-tight text-zinc-800 font-headline">DLF Phase 3, Gurugram</span>
+      </div>
+    </div>
+  </header>
+  <main class="relative min-h-[calc(100vh-80px)] overflow-hidden">
+    <!-- Live Map Background -->
+    <div class="absolute inset-0 z-0 bg-surface-container">
+      <img class="w-full h-full object-cover grayscale opacity-40"
+        data-alt="High-quality minimalist vector map of a city grid with a bright orange route line and a technician icon moving through streets"
+        data-location="Gurugram"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLmb28eNLBl17P9CyRHq68Fw5ONNT1eBdFE34RebhC3M20QsHGFtHk9y3x_hoVgKkJ92cQBNqWklG3GdCkQLm8T4PxVMm4MYJ-6K6qBz1AiDDOaTdpYfgAl49g-AThDtUsJfm6Ko7ePSPOWvzs4ZwuTspCjaO96vChRd7ZsIpTKE2Z9gaaJrNWbcSXwoWqBR3RlyoIZqsugYB5fqqRno8eV_1cKxJe1g6d5uyQr6pJ5qVfu6_sKUDiH-MFCscFNd50EhqMEe-w4BY" />
+      <div class="absolute inset-0 map-gradient-overlay"></div>
+      <!-- Map Markers -->
+      <div class="absolute top-1/3 left-1/4 transform -translate-x-1/2 -translate-y-1/2">
+        <div class="relative flex items-center justify-center">
+          <div class="absolute w-12 h-12 bg-primary/20 rounded-full animate-ping"></div>
+          <div
+            class="relative w-8 h-8 bg-primary rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+            <span class="material-symbols-outlined text-white text-sm"
+              style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+          </div>
+        </div>
+      </div>
+      <div class="absolute top-1/2 right-1/3 transform translate-x-1/2 -translate-y-1/2">
+        <div
+          class="w-6 h-6 bg-on-surface rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+          <div class="w-2 h-2 bg-white rounded-full"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Floating Progress Tracker -->
+    <div class="relative z-10 px-6 pt-8 max-w-screen-xl mx-auto">
+      <div
+        class="bg-surface-container-lowest/90 backdrop-blur-md rounded-xl p-6 shadow-[0_12px_40px_-12px_rgba(44,47,48,0.04)] max-w-md">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Estimated Arrival</p>
+            <h2 class="text-3xl font-black font-headline tracking-tighter text-primary">12:45 PM</h2>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Distance</p>
+            <h2 class="text-xl font-bold font-headline tracking-tight">1.2 miles</h2>
+          </div>
+        </div>
+        <!-- Status Steps -->
+        <div class="flex items-center justify-between relative">
+          <div class="absolute top-[14px] left-0 w-full h-[2px] bg-surface-container-high -z-10"></div>
+          <div class="absolute top-[14px] left-0 w-3/4 h-[2px] bg-primary -z-10"></div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-xs"
+                style="font-variation-settings: 'FILL' 1;">check</span>
+            </div>
+            <span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-tighter">Booked</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-xs"
+                style="font-variation-settings: 'FILL' 1;">check</span>
+            </div>
+            <span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-tighter">Assigned</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div
+              class="w-7 h-7 rounded-full bg-primary flex items-center justify-center shadow-[0_0_15px_rgba(165,53,0,0.4)]">
+              <span class="material-symbols-outlined text-white text-xs"
+                style="font-variation-settings: 'FILL' 1;">directions_car</span>
+            </div>
+            <span class="text-[9px] font-bold text-primary uppercase tracking-tighter">On Way</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 opacity-30">
+            <div
+              class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center border-2 border-surface-container-high">
+              <div class="w-2 h-2 rounded-full bg-on-surface-variant"></div>
+            </div>
+            <span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-tighter">Arrived</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 opacity-30">
+            <div
+              class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center border-2 border-surface-container-high">
+              <div class="w-2 h-2 rounded-full bg-on-surface-variant"></div>
+            </div>
+            <span class="text-[9px] font-bold text-on-surface-variant uppercase tracking-tighter">Done</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Technician Bottom Panel -->
+    <div
+      class="absolute bottom-0 left-0 w-full z-20 px-4 pb-24 md:pb-8 max-w-screen-xl mx-auto left-1/2 -translate-x-1/2">
+      <div
+        class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-[0_-8px_30px_rgba(0,0,0,0.04)] border border-white/40">
+        <div class="flex flex-col md:flex-row gap-8 items-start">
+          <!-- Tech Profile -->
+          <div class="flex items-center gap-6 flex-1">
+            <div class="relative">
+              <img class="w-20 h-20 rounded-2xl object-cover shadow-sm"
+                data-alt="Professional headshot of a friendly Indian male technician in a clean uniform, warm natural lighting, high-end portrait style"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuABcqdBxoM2BTuPOJFWtucOMbUw-zWA63Xi83H00XlH354HMyDn5vuI1XsXDUwjENShiyEbNLj7sDbJOeUmdd7PzWSQbrf5sCag9R_LF8sjfcWqjc-Re5cDXYb8s430ReDR5Oc9IhAmOb2da1Oabi7nwFT90uNoKpXpH78DZObWX48Shu3YyXhn9cMJqOY04E4q5vEdJNVJl2FVp7jioDlw8XPqKH_rtbJk7Af0dt_ljIdOLhV8CIThonNxDYIGncJsQDoAn5WgybU" />
+              <div
+                class="absolute -bottom-2 -right-2 bg-primary text-white text-[10px] font-black px-2 py-1 rounded-full border-2 border-surface-container-lowest">
+                4.9 ★
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-black font-headline tracking-tighter">Arjun Sharma</h3>
+              <p class="text-on-surface-variant font-medium text-sm">Master Electrician • ID: #AS-992</p>
+              <div class="flex gap-4 mt-4">
+                <button
+                  class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-full text-sm font-bold hover:bg-surface-container-high transition-colors active:scale-95">
+                  <span class="material-symbols-outlined text-primary text-lg">call</span>
+                  Call
+                </button>
+                <button
+                  class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-full text-sm font-bold hover:bg-surface-container-high transition-colors active:scale-95">
+                  <span class="material-symbols-outlined text-primary text-lg">chat_bubble</span>
+                  Chat
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Service Detail Bento -->
+          <div class="grid grid-cols-2 gap-3 w-full md:w-auto">
+            <div class="bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between min-w-[140px]">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Service</p>
+              <p class="font-bold text-sm leading-tight">EV Charger Installation</p>
+            </div>
+            <div class="bg-primary/5 p-4 rounded-2xl flex flex-col justify-between min-w-[140px]">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-primary mb-2">Total Price</p>
+              <p class="font-black text-xl text-primary font-headline tracking-tighter">₹2,450</p>
+            </div>
+          </div>
+          <!-- Actions -->
+          <div class="w-full md:w-auto flex items-center">
+            <button
+              class="w-full md:w-auto px-8 py-5 rounded-full bg-gradient-to-br from-primary to-primary-container text-white font-bold tracking-tight shadow-[0_10px_20px_rgba(165,53,0,0.3)] hover:opacity-90 active:scale-95 transition-all">
+              View Order Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Bottom Navigation Bar (Contextual: Home Level) -->
+  <nav
+    class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#f5f6f7]/70 dark:bg-zinc-900/70 backdrop-blur-xl rounded-t-[1.5rem] shadow-[0_-8px_30px_rgba(0,0,0,0.04)]">
+    <a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 p-3 hover:opacity-80 transition-opacity active:scale-90 duration-150"
+      href="index.html">
+      <span class="material-symbols-outlined">home_filled</span>
+      <span class="font-['Inter'] text-[11px] font-medium tracking-wide">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#a53500] to-[#ff7946] text-white rounded-full p-3 hover:opacity-80 transition-opacity active:scale-90 duration-150"
+      href="booking.html">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+      <span class="font-['Inter'] text-[11px] font-medium tracking-wide">Bookings</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 p-3 hover:opacity-80 transition-opacity active:scale-90 duration-150"
+      href="service.html">
+      <span class="material-symbols-outlined">category</span>
+      <span class="font-['Inter'] text-[11px] font-medium tracking-wide">Services</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 p-3 hover:opacity-80 transition-opacity active:scale-90 duration-150"
+      href="account.html">
+      <span class="material-symbols-outlined">person</span>
+      <span class="font-['Inter'] text-[11px] font-medium tracking-wide">Account</span>
+    </a>
+  </nav>
+</body>
+
+</html>
